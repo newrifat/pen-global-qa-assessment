@@ -1,5 +1,7 @@
 # SauceDemo QA automation
 
+[![Tests](https://github.com/newrifat/pen-global-qa-assessment/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/newrifat/pen-global-qa-assessment/actions/workflows/tests.yml)
+
 Automated tests written in TypeScript with [Playwright](https://playwright.dev), using the Page Object Model:
 
 - **UI:** adding products to the cart and checking out on <https://www.saucedemo.com>
@@ -68,6 +70,15 @@ LOGIN_API_URL=https://your-host LOGIN_API_NAME=user LOGIN_API_PASS=secret npm ru
 ```
 
 API-09 deliberately triggers rate limiting, so use a test environment.
+
+## Pipeline
+
+[GitHub Actions](https://github.com/newrifat/pen-global-qa-assessment/actions/workflows/tests.yml) runs on every push and pull request, and can be started by hand with **Run workflow**. It has two jobs that run in parallel:
+
+- **Type check and API tests**
+- **UI tests on saucedemo.com**, in headless Chromium
+
+The HTML report is attached to each run as `html-report`. The pipeline is defined in `.github/workflows/tests.yml`.
 
 ## AI QA agents
 
