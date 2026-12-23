@@ -4,7 +4,11 @@ import { expect, test } from '../../src/fixtures/ui';
 const { backpack, bikeLight, onesie } = products;
 
 test.describe('Checkout', () => {
-  test('completes an order and charges the right total', async ({ inventoryPage, cartPage, checkoutPage }) => {
+  test('completes an order and charges the right total', { tag: '@smoke' }, async ({
+    inventoryPage,
+    cartPage,
+    checkoutPage,
+  }) => {
     const order = [backpack, bikeLight, onesie];
     await inventoryPage.addToCart(...order);
     await inventoryPage.openCart();

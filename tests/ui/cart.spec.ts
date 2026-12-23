@@ -4,7 +4,7 @@ import { expect, test } from '../../src/fixtures/ui';
 const { backpack, bikeLight } = products;
 
 test.describe('Add to cart', () => {
-  test('adds one product from the product list', async ({ inventoryPage, cartPage }) => {
+  test('adds one product from the product list', { tag: '@smoke' }, async ({ inventoryPage, cartPage }) => {
     await inventoryPage.addToCart(backpack);
 
     await expect(inventoryPage.cartBadge).toHaveText('1');

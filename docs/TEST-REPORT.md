@@ -4,9 +4,9 @@
 |---|---|
 | Date | 23 December 2026 |
 | Target | <https://www.saucedemo.com> (live site) and the local login stub |
-| Environment | Linux, Node.js 22, Playwright 1.63.0, Chromium 153, headless |
-| Result | **23 of 23 passed** in about 12 seconds |
-| Stability | 3 repeats of the whole suite: 69 of 69 passed |
+| Environment | Linux, Node.js 22, Playwright 1.66.1, Chromium 153, headless |
+| Result | **26 of 26 passed** |
+| Stability | 2 repeats of the whole suite: 52 of 52 passed |
 
 ## Conclusion
 
@@ -18,6 +18,8 @@ Products can be added to the cart, and checkout can be completed with the correc
 |---|---|---|---|
 | Add to cart | 5 | Passed | one product, several products, from the details page, removing, cart kept after reload |
 | Checkout | 4 | Passed | full order with total check, and each of the three required fields |
+| Cancel checkout | 2 | Passed | cancelling from each checkout step keeps the cart |
+| Agent seed | 1 | Passed | the logged-in starting page used by the QA agents |
 | Known defects | 2 | Failed as expected | the two defects below |
 | Login API (stub) | 12 | Passed | scenarios API-01 to API-09 |
 

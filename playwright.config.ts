@@ -5,10 +5,11 @@ export default defineConfig({
   outputDir: './test-results',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  // No local retries: a flaky test should be seen, not hidden.
-  retries: process.env.CI ? 1 : 0,
+  // Retry in CI only when the browser or network broke. A failed assertion is never retried away.
+  retries: process.env.CI ? [{ count: 2, condition: /net::ERR_|Target crashed|worker process exited unexpectedly/ }] : 0,
   reporter: [['list'], ['html', { outputFolder: 'reports/html', open: 'never' }]],
   projects: [
+    // Keep `ui` first: the QA agents take their seed test from the first project.
     {
       name: 'ui',
       testDir: './tests/ui',

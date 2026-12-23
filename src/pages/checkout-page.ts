@@ -31,6 +31,11 @@ export class CheckoutPage extends BasePage {
     };
   }
 
+  /** Cancel exists on both the information and the overview step. */
+  async cancel(): Promise<void> {
+    await this.page.getByTestId('cancel').click();
+  }
+
   async finish(): Promise<void> {
     await this.page.getByTestId('finish').click();
   }

@@ -4,6 +4,7 @@ Automated tests written in TypeScript with [Playwright](https://playwright.dev),
 
 - **UI:** adding products to the cart and checking out on <https://www.saucedemo.com>
 - **API:** scenarios for a `POST /login` authentication request
+- **AI QA agents:** plan, write, repair and review tests from [Claude Code](https://code.claude.com/docs)
 
 ## Requirements
 
@@ -13,6 +14,7 @@ Automated tests written in TypeScript with [Playwright](https://playwright.dev),
 | Internet access | | the UI tests use the live site |
 | Playwright, TypeScript | pinned in `package.json` | installed by `npm install` |
 | Chromium | matches Playwright | installed by the command below |
+| Claude Code | optional | only for the AI agents, not for running tests |
 
 No accounts or keys are needed. The SauceDemo credentials are public and shown on its login page.
 
@@ -34,11 +36,13 @@ On Linux, use `npx playwright install --with-deps chromium` to add the system li
 | `npm test` | runs everything |
 | `npm run test:ui` | cart and checkout tests only |
 | `npm run test:api` | login API tests only |
+| `npm run test:smoke` | the two most important tests |
+| `npm run test:watch` | Playwright's UI mode: run tests and step through each one |
 | `npm run test:headed` | UI tests in a visible browser |
 | `npm run typecheck` | checks the TypeScript |
 | `npm run report` | opens the HTML report of the last run |
 
-**Expected result: 23 passed.** Two of those are known defects, explained next.
+**Expected result: 26 passed.** Two of those are known defects, explained next.
 
 ## Known defects
 
@@ -61,6 +65,35 @@ LOGIN_API_URL=https://your-host LOGIN_API_NAME=user LOGIN_API_PASS=secret npm ru
 
 API-09 deliberately triggers rate limiting, so use a test environment.
 
+## AI QA agents
+
+The tests are ordinary Playwright code and run without any AI. The agents help to write and maintain them.
+
+| Agent | Role | Source |
+|---|---|---|
+| `playwright-test-planner` | explores the site and writes a test plan in `specs/` | Playwright |
+| `playwright-test-generator` | turns a plan into tests, trying each step in a real browser | Playwright |
+| `playwright-test-healer` | debugs failing tests and repairs stale ones | Playwright |
+| `qa-api-tester` | designs and automates API scenarios | this project |
+| `qa-bug-reporter` | reproduces a failure and writes a bug report if the site is at fault | this project |
+| `qa-test-reviewer` | reviews new tests without editing them | this project |
+
+To use them, start Claude Code in the project folder with `claude`, and approve the `playwright-test` server when asked. It gives the agents a browser and the test runner. Then ask, for example:
+
+```text
+/qa-cycle sorting products by price
+```
+
+`/qa-cycle` runs the agents in order: plan, your approval, generate, heal, review. You can also call one directly:
+
+```text
+Use the playwright-test-healer agent to fix tests/ui/cart.spec.ts
+```
+
+`CLAUDE.md` holds the rules that all agents follow. The most important: an agent may repair a stale test, but must not weaken an assertion to hide a defect. Review what the agents write before you commit it.
+
+After a Playwright update, run `npm run agents:update` to refresh the three Playwright agents.
+
 ## Structure
 
 ```
@@ -68,11 +101,15 @@ src/pages/      page objects: locators and actions, no assertions
 src/api/        login client and local stub
 src/data/       users, products, customer
 src/fixtures/   ready-to-use pages and clients for the tests
-tests/ui/       cart.spec.ts, checkout.spec.ts
+tests/ui/       cart, checkout, checkout-cancel/ and the agents' seed test
 tests/api/      login.spec.ts
+specs/          test plans written with the planner's tools
 docs/           API contract and test report
+.claude/        agents, the /qa-cycle command, Playwright skills
+.mcp.json       connects the agents to Playwright
+CLAUDE.md       rules for the agents
 ```
 
-Each test logs in with its own browser context, so tests are independent and run in parallel. Amounts are compared in cents to avoid rounding errors.
+Each test logs in with its own browser context, so tests are independent and run in parallel. CI retries a test only when the browser or network breaks, never after a failed assertion. Amounts are compared in cents to avoid rounding errors.
 
 See [docs/TEST-REPORT.md](docs/TEST-REPORT.md) for the results.
