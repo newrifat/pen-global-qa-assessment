@@ -26,6 +26,8 @@ test.describe('Add to cart', () => {
 
   test('adds a product from its details page', async ({ inventoryPage, productPage, cartPage }) => {
     await inventoryPage.openDetails(bikeLight);
+    // The product list uses the same name element, so wait until the details page has replaced it.
+    await expect(productPage.backButton).toBeVisible();
     await expect(productPage.name).toHaveText(bikeLight.name);
     await productPage.addToCart();
 

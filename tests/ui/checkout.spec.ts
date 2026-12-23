@@ -58,11 +58,20 @@ test.describe('Known defects', () => {
     await inventoryPage.openCart();
     await expect(cartPage.items).toHaveCount(0);
 
-    await cartPage.checkout();
-    await checkoutPage.submitInformation(customer);
-    await checkoutPage.finish();
+    // Try to order, and record whether it worked. Being stopped at any step counts as not accepted,
+    // so this reports a fix wherever the site adds the check.
+    const tryToOrder = async () => {
+      await cartPage.checkout();
+      await checkoutPage.submitInformation(customer);
+      await checkoutPage.finish();
+      await checkoutPage.confirmation.waitFor();
+    };
+    const orderAccepted = await tryToOrder().then(
+      () => true,
+      () => false,
+    );
 
-    await expect(checkoutPage.confirmation, 'an order without products must not be accepted').toBeHidden();
+    expect(orderAccepted, 'an order without products must not be accepted').toBe(false);
   });
 
   test.fail('whitespace-only customer information is rejected', async ({ inventoryPage, cartPage, checkoutPage }) => {

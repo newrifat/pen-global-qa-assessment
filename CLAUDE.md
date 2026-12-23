@@ -16,6 +16,8 @@ These rules apply to every agent, and win over the general instructions in `.cla
   Page objects hold locators and actions; assertions stay in tests.
 - Prefer `getByRole` with a name, then `getByTestId` (the site's `data-test` attribute).
 - Compare money in cents. Take products and customers from `src/data/test-data.ts`.
+- After a click that changes the page, first assert something that exists only on the new page.
+  Never use `toBeHidden` or `not` as the first check: it can pass before the page has changed.
 - No `waitForTimeout`, no `networkidle`, no `force: true`.
 - The seed test is `tests/ui/seed.spec.ts`. Plans go in `specs/<area>.plan.md`.
 - Each generated test gets its own file in `tests/ui/<area>/`. Never overwrite an existing spec file.

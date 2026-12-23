@@ -17,6 +17,7 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         baseURL: 'https://www.saucedemo.com',
         testIdAttribute: 'data-test',
+        actionTimeout: 10_000,
         screenshot: 'only-on-failure',
         trace: 'retain-on-failure',
       },

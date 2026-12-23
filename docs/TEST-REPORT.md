@@ -6,7 +6,7 @@
 | Target | <https://www.saucedemo.com> (live site) and the local login stub |
 | Environment | Linux, Node.js 22, Playwright 1.66.1, Chromium 153, headless |
 | Result | **26 of 26 passed** |
-| Stability | 2 repeats of the whole suite: 52 of 52 passed |
+| Stability | 3 repeats of the whole suite: 78 of 78 passed |
 
 ## Conclusion
 
