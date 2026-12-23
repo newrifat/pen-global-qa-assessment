@@ -1,0 +1,22 @@
+{
+  "name": "saucedemo-qa-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright + TypeScript tests for SauceDemo cart and checkout, and for a login API contract",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --project=ui",
+    "test:api": "playwright test --project=api",
+    "test:headed": "playwright test --project=ui --headed",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report reports/html"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8",
+    "typescript": "6.0.3"
+  }
+}
