@@ -6,6 +6,10 @@ Automated tests written in TypeScript with [Playwright](https://playwright.dev),
 - **API:** scenarios for a `POST /login` authentication request
 - **AI QA agents:** plan, write, repair and review tests from [Claude Code](https://code.claude.com/docs)
 
+## Use of AI
+
+The test code and documentation in this repository were written with [Claude Code](https://code.claude.com/docs), an AI coding tool, at the repository owner's direction. The owner identified the two defects listed under [Known defects](#known-defects). The commit history shows Claude as author.
+
 ## Requirements
 
 | Dependency | Version | Notes |
